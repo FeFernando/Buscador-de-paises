@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api rest countries</title>
+</head>
+<body>
+    <input type="text" placeholder="Digite o pais" id="pais">
+    <button onclick="buscarPais()"> Buscar País</button>
+
+    <br><br>
+
+    <pre id="resultado"></pre>
+    <script>
+        async function buscarPais() {
+            const nome = document.getElementById("pais").value
+
+            const resposta = await fetch(`https://restcountries.com/v3.1/name/${nome}`)
+            const dados = await resposta.json()
+
+            const pais = dados[0]
+
+            document.getElementById("resultado").textContent =
+            `
+            Nome: ${pais.name.common}
+            População: ${pais.population}
+            Linguagem: ${pais.languages}
+            `
+        }
+    </script>
+</body>
+</html>
